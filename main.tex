@@ -1,0 +1,218 @@
+% ============================================================================
+% main.tex — AOSF Standard Paper Format Template (v1.0)
+% Build: pdflatex main && bibtex main && pdflatex main && pdflatex main
+% ============================================================================
+\documentclass[10pt,a4paper,twocolumn,twoside]{article}
+\usepackage{aosf}
+
+% --- AOSF Document Metadata (Edit Here) ---
+\aosftype{AOSF RESEARCH PAPER}
+\aosfseries{AOSF WORKING PAPER SERIES $\cdot$ NO.\ 2026--01}
+\aosfjournal{AOSF Standard Paper Format}
+\aosfshortauthor{Vance, Chen, Lindqvist \& Takahashi}
+\aosfshorttitle{Spatial Frictions \& Urban Agglomeration Premia}
+\aosffooter{AOSF Standard Format $\cdot$ Open Replication Edition $\cdot$ 2026}
+\aosfdoi{10.5281/zenodo.0000000}
+
+\hypersetup{
+  pdftitle={Spatial Frictions, Housing Supply Elasticity, and Urban Agglomeration Premia},
+  pdfauthor={Elena Vance, Marcus Chen, Sofia Lindqvist, Kenji Takahashi}
+}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+% --- Full-Width AOSF Masthead, Left-Spine Title & Abstract ---
+\aosfmasthead
+  {Spatial Frictions, Housing Supply Elasticity, and Urban Agglomeration Premia: An AOSF Standard Paper Template}
+  {Elena Vance\textsuperscript{1}\hspace{5pt}{\color{aosfterra}$\cdot$}\hspace{5pt}Marcus Chen\textsuperscript{1,2}\hspace{5pt}{\color{aosfterra}$\cdot$}\hspace{5pt}Sofia Lindqvist\textsuperscript{3}\hspace{5pt}{\color{aosfterra}$\cdot$}\hspace{5pt}Kenji Takahashi\textsuperscript{4}}
+  {First draft: September 2025 \quad$\cdot$\quad Revised: December 2026 \quad$\cdot$\quad AOSF Open Replication Standard}
+  {Metropolitan productivity shocks generate sharply heterogeneous welfare gains across cities depending on local land-use constraints and commuting infrastructure. Using a harmonized panel of 184 urban areas combined with a tractable Rosen--Roback spatial equilibrium model, we investigate how housing supply elasticity ($\varepsilon_i$) governs the capitalization of local productivity shocks into residential rents versus real wages. Our theoretical derivations establish a closed-form pass-through elasticity that declines monotonically with $\varepsilon_i$ whenever agglomeration spillovers remain below the congestion stability bound. Empirical estimates from two-way fixed effects and instrumental-variable local projections confirm that a one-standard-deviation positive productivity shock raises cumulative housing rents by 0.89\% after four quarters in supply-constrained cities, compared with 0.34\% in elastic-supply benchmarks. These findings clarify why localized industrial booms disproportionately accrue to incumbent landowners unless accompanied by zoning reform and transit capacity expansion.}
+  {R12 $\cdot$ R21 $\cdot$ R31 $\cdot$ J31}
+  {Spatial equilibrium $\cdot$ Housing supply elasticity $\cdot$ Local projections $\cdot$ Rent capitalization}
+
+% --- Page 1 Bottom-Left Corresponding Author & Affiliations ---
+\aosfaffilfootnote{%
+  \textbf{\color{aosfteal}Corresponding author:} Elena Vance (\texttt{e.vance@aosf.example})\\[2.5pt]
+  \textsuperscript{1}\hspace{0.4em}Department of Economics, Northbridge University, Boston, MA, USA\\
+  \textsuperscript{2}\hspace{0.4em}Center for Spatial Policy Research, London, UK\\
+  \textsuperscript{3}\hspace{0.4em}Institute for Metropolitan Studies, Stockholm, Sweden\\
+  \textsuperscript{4}\hspace{0.4em}Graduate School of Economics, Kanto Institute, Tokyo, Japan%
+}
+
+% ============================================================================
+\section{Introduction}
+
+Over the past three decades, high-productivity metropolitan regions have exhibited persistent divergence in nominal wages, housing costs, and spatial sorting \citep{glaeser2009,moretti2013}. While textbook urban models predict that labor mobility arbitrages away utility differentials across space, the welfare incidence of localized productivity gains hinges critically on whether housing supply can expand smoothly in response to incoming workers \citep{saiz2010}.
+
+Understanding the exact transmission channel between labor-demand shocks, land-use regulation, and residential rents is essential for evaluating place-based industrial policy and municipal fiscal capacity. Earlier studies relying on cross-sectional regressions often conflate persistent natural amenities with regulatory rigidity, biasing estimates of rent capitalization downward \citep{rosen1979,roback1982}.
+
+This paper demonstrates the official AOSF Standard Paper Format across three core elements: formal theoretical propositions, compact and full-width three-line econometric tables, and coordinated vector figures. All numerical entries and simulated panels in this starter template are illustrative placeholders constructed solely for layout verification.
+
+% ============================================================================
+\section{Theoretical Framework}
+
+\subsection{Spatial Equilibrium and Housing Supply}
+
+Consider a system of $N$ open cities indexed by $i \in \{1, \dots, N\}$. A continuum of homogeneous households chooses a residential location to maximize indirect utility $V_i$, which depends on local nominal wages $w_i$, housing rents $r_i$, and exogenous urban amenities $A_i$:
+\begin{equation}
+  V_i = A_i \, w_i \, r_i^{-\theta}, \qquad \theta \in (0,1),
+  \label{eq:util}
+\end{equation}
+where $\theta$ denotes the constant budget share devoted to housing services. Under free labor mobility, spatial arbitrage equalizes utility across all populated cities at an economy-wide reservation level $\bar{V}$.
+
+Competitive firms in city $i$ produce a numeraire tradable good using labor $L_i$ with total factor productivity $Z_i L_i^{\alpha}$, where $\alpha > 0$ captures localized agglomeration spillovers. Following \citet{saiz2010}, local housing supply obeys a constant-elasticity schedule $H_i^s = \bar{H}_i r_i^{\varepsilon_i}$, with $\varepsilon_i > 0$ indexing geographic and regulatory supply elasticity.
+
+\begin{assumption}
+\label{assump:stab}
+Every city operates at an interior equilibrium ($L_i > 0$), and agglomeration spillovers satisfy the congestion stability bound $0 < \alpha < \theta / (1 + \varepsilon_i)$.
+\end{assumption}
+
+\subsection{Comparative Statics of Rent Capitalization}
+
+Combining logarithmic differentiation of the zero-profit condition $\mathrm{d}\ln w_i = \mathrm{d}\ln Z_i + \alpha\,\mathrm{d}\ln L_i$ with spatial indifference $\mathrm{d}\ln w_i = \theta\,\mathrm{d}\ln r_i$ and housing market clearing yields the closed-form capitalization response.
+
+\begin{proposition}
+\label{prop:cap}
+Under Assumption~\ref{assump:stab}, the equilibrium elasticity of residential rents with respect to an exogenous local productivity shock $\mathrm{d}\ln Z_i > 0$ is given by
+\begin{equation}
+  \frac{\mathrm{d}\ln r_i}{\mathrm{d}\ln Z_i}
+  = \frac{1}{\theta + (1 + \varepsilon_i)(1 - \alpha) - \theta \alpha} > 0,
+  \label{eq:elast}
+\end{equation}
+which is strictly decreasing in housing supply elasticity $\varepsilon_i$.
+\end{proposition}
+
+\begin{proof}
+From spatial indifference and labor demand, $\mathrm{d}\ln L_i = (\theta\,\mathrm{d}\ln r_i - \mathrm{d}\ln Z_i)/\alpha$. Substituting into the log-linearized housing market clearing identity $\mathrm{d}\ln L_i + \mathrm{d}\ln w_i = (1 + \varepsilon_i)\,\mathrm{d}\ln r_i$ and collecting terms in $\mathrm{d}\ln r_i$ directly establishes Eq.~\eqref{eq:elast}. Differentiating the denominator with respect to $\varepsilon_i$ yields $1 - \alpha > 0$, confirming strict monotonicity.
+\end{proof}
+
+% ============================================================================
+\section{Empirical Strategy and Data}
+
+\subsection{Panel Construction and Summary Statistics}
+
+Our illustrative dataset tracks 184 metropolitan areas over 20 quarterly periods ($N = 3{,}680$ city-quarter observations). Local productivity shocks are proxied using shift-share industry employment weights interacted with national sector output innovations \citep{jorda2005}. Baseline metropolitan characteristics are summarized in Table~\ref{tab:summary}.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Summary of baseline metropolitan characteristics and covariates (illustrative sample, $N=184$ cities)}
+  \label{tab:summary}
+  \fontsize{7.7}{9.5}\selectfont
+  \renewcommand{\arraystretch}{1.14}
+  \begin{tabularx}{\columnwidth}{@{}l l Y@{}}
+    \arrayrulecolor{aosfteal}\toprule[0.9pt]
+    \arrayrulecolor{aosfrule}
+    \textbf{Baseline variable} & \textbf{Statistic} & \textbf{Sample value} \\
+    \midrule[0.5pt]
+    Supply elasticity ($\varepsilon_i$) & Median (IQR) & 1.84 (1.12--2.68) \\
+    & Mean (SD) & 1.96 (0.89) \\
+    Monthly rent (USD) & Median (IQR) & 1,640 (1,210--2,380) \\
+    & Mean (SD) & 1,795 (642) \\
+    Hourly wage (USD) & Median (IQR) & 31.4 (26.8--38.2) \\
+    & Mean (SD) & 32.9 (7.45) \\
+    Commute time (min) & Median (IQR) & 27.5 (22.1--33.8) \\
+    & Mean (SD) & 28.4 (6.12) \\
+    Constrained regime, $n$ (\%) & $\varepsilon_i < 1.50$ & 68 (37.0) \\
+    & $\varepsilon_i \ge 1.50$ & 116 (63.0) \\
+    \arrayrulecolor{aosfteal}\bottomrule[0.9pt]
+    \arrayrulecolor{black}
+  \end{tabularx}
+  \aosftablenote{\textit{IQR} interquartile range; \textit{SD} standard deviation. All figures are simulated placeholders for layout verification.}
+\end{table}
+
+\subsection{Econometric Specification}
+
+To trace dynamic pass-through without imposing restrictive structural lag polynomials, we estimate lag-augmented local projections following \citet{jorda2005}:
+\begin{equation}
+\begin{aligned}
+  \Delta_h \ln r_{i,t+h} &= \beta_h \Delta \ln Z_{i,t}
+  + \gamma_h (\Delta \ln Z_{i,t} \times \varepsilon_i) \\
+  &\quad + \mu_i + \lambda_t + u_{i,t+h},
+\end{aligned}
+  \label{eq:lp}
+\end{equation}
+where $\Delta_h \ln r_{i,t+h} \equiv \ln r_{i,t+h} - \ln r_{i,t-1}$, $\mu_i$ absorbs time-invariant geographic amenities, and $\lambda_t$ controls for common monetary and aggregate business-cycle shocks. Standard errors are clustered at the metropolitan area level.
+
+% --- Full-Width Vector Figure ---
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig_bespoke_wide.pdf}
+  \caption{Comparison of cumulative residential rent growth in supply-constrained cities ($\varepsilon_i < 1.50$) versus elastic-supply benchmarks ($\varepsilon_i \ge 1.50$) across quarters $h=1,\dots,16$ following a one-standard-deviation local productivity shock. Stone boxplots show the interquartile distribution for elastic cities; teal markers denote constrained-city realizations; teal and terracotta curves plot LOWESS trend paths.}
+  \label{fig:wide}
+\end{figure*}
+
+% ============================================================================
+\section{Empirical Results}
+
+\subsection{Dynamic Rent Divergence Across Supply Regimes}
+
+Figure~\ref{fig:wide} compares cumulative rent responses across supply regimes over 16 quarters. Cities in the constrained regime (teal LOWESS trajectory) experience a rapid, persistent surge in residential rents that peaks between quarters 4 and 6, whereas elastic-supply cities (terracotta trajectory and stone boxplots) absorb the same productivity innovation primarily through housing construction rather than price appreciation.
+
+% --- Full-Width Econometric Regression Table ---
+\begin{table*}[!t]
+  \centering
+  \caption{Baseline and instrumental-variable estimates of productivity-to-rent pass-through at horizon $h=4$ quarters}
+  \label{tab:reg}
+  \fontsize{8}{10}\selectfont
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{@{}l YYYY@{}}
+    \arrayrulecolor{aosfteal}\toprule[0.9pt]
+    \arrayrulecolor{aosfrule}
+    & \multicolumn{2}{c}{\textbf{\color{aosfteal}Baseline panel models}} & \multicolumn{2}{c}{\textbf{\color{aosfteal}Identification \& robustness}} \\
+    \cmidrule(lr){2-3} \cmidrule(lr){4-5}
+    \textbf{Dependent variable: $\Delta_4 \ln(\text{Rent}_{i,t+4})$} & (1) Pooled OLS & (2) Two-way FE & (3) Shift-share IV & (4) Trimmed sample \\
+    \midrule[0.5pt]
+    Productivity shock ($\Delta \ln Z_{i,t}$) & 0.642*** & 0.584*** & 0.619*** & 0.548*** \\
+    & (0.081) & (0.074) & (0.095) & (0.071) \\[2pt]
+    Interaction ($\Delta \ln Z_{i,t} \times \varepsilon_i$) & $-$0.178*** & $-$0.156*** & $-$0.191*** & $-$0.149*** \\
+    & (0.042) & (0.039) & (0.051) & (0.044) \\[2pt]
+    Log baseline commute ($\ln \text{Commute}_{i,t-1}$) & 0.114** & 0.092* & 0.105** & 0.088* \\
+    & (0.049) & (0.051) & (0.048) & (0.047) \\
+    \midrule[0.4pt]
+    City fixed effects & No & Yes & Yes & Yes \\
+    Quarter fixed effects & No & Yes & Yes & Yes \\
+    Observations ($N$) & 3,680 & 3,680 & 3,496 & 3,312 \\
+    Adjusted $R^2$ & 0.294 & 0.562 & 0.531 & 0.544 \\
+    Effective first-stage $F$-statistic & --- & --- & 34.8 & --- \\
+    \arrayrulecolor{aosfteal}\bottomrule[0.9pt]
+    \arrayrulecolor{black}
+  \end{tabularx}
+  \aosftablenote{Metropolitan-clustered robust standard errors in parentheses. Column (3) instruments local productivity innovations with Bartik shift-share industry weights. Column (4) drops the top and bottom 5\% of cities by population size. Simulated coefficients for visual inspection only. Significance: *** $p<0.01$, ** $p<0.05$, * $p<0.10$.}
+\end{table*}
+
+Table~\ref{tab:reg} quantifies these patterns at the peak four-quarter horizon. Across all four specifications, the main productivity coefficient is strongly positive ($0.548$ to $0.642$, $p < 0.01$), while the interaction with housing supply elasticity is significantly negative ($-0.149$ to $-0.191$). Moving from the 25th to the 75th percentile of supply elasticity attenuates four-quarter rent capitalization by roughly 42\%.
+
+\subsection{Cross-Sectional Pass-Through Decay}
+
+To visualize the nonlinear decay implied by Proposition~\ref{prop:cap}, Figure~\ref{fig:col} plots city-level estimated pass-through elasticities against measured supply elasticity $\varepsilon_i$. Consistent with Eq.~\eqref{eq:elast}, pass-through falls steeply as $\varepsilon_i$ rises from $0.5$ to $2.0$ and flattens once geographic and regulatory barriers cease to bind.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_bespoke_col.pdf}
+  \caption{Cross-sectional decay of rent pass-through elasticity across metropolitan housing supply elasticities ($\varepsilon_i$), with 90\% confidence band.}
+  \label{fig:col}
+\end{figure}
+
+% ============================================================================
+\section{Discussion and Concluding Remarks}
+
+The empirical regularities documented in this starter paper highlight a central tension in contemporary urban economics. Because housing represents the dominant non-tradable expenditure share for urban households, inelastic housing supply converts local productivity gains into steep cost-of-living wedges rather than broad-based real income expansion \citep{glaeser2009,moretti2013}.
+
+From a publishing workflow perspective, encapsulating all visual rules inside \texttt{aosf.sty} ensures uniform AOSF formatting across research papers, working monographs, and replication archives on GitHub and Overleaf.
+
+\vspace{5pt}
+\noindent{\fontsize{7.8}{9.8}\selectfont\color{aosfslate}
+  \textbf{\sffamily\color{aosfteal}Funding \& Disclosures:}\hspace{0.4em}No external funding was received for this template demonstration. The authors declare no competing interests.\\[2.5pt]
+  \textbf{\sffamily\color{aosfteal}Replication Archive:}\hspace{0.4em}All LaTeX source files, BibTeX entries, and plotting scripts are distributed under the MIT License as part of the AOSF Standard Paper Format repository.
+}
+
+% ============================================================================
+% BIBTEX AUTHOR-YEAR REFERENCES
+% ============================================================================
+{\fontsize{7.9}{9.8}\selectfont
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}
