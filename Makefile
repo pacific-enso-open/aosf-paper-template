@@ -1,15 +1,23 @@
-.PHONY: all figs clean
+.PHONY: all figs preview clean distclean
+
+LATEX = pdflatex -interaction=nonstopmode -halt-on-error
 
 all: main.pdf
 
 main.pdf: main.tex aosf.sty references.bib
-	pdflatex -interaction=nonstopmode main.tex
+	$(LATEX) main.tex
 	bibtex main
-	pdflatex -interaction=nonstopmode main.tex
-	pdflatex -interaction=nonstopmode main.tex
+	$(LATEX) main.tex
+	$(LATEX) main.tex
 
 figs:
-	cd scripts && python3 plot_style.py
+	python3 scripts/plot_style.py
+
+preview: main.pdf
+	cp main.pdf preview.pdf
 
 clean:
 	rm -f main.aux main.bbl main.blg main.log main.out main.toc main.fls main.fdb_latexmk main.synctex.gz
+
+distclean: clean
+	rm -f main.pdf

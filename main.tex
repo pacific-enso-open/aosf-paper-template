@@ -1,5 +1,5 @@
 % ============================================================================
-% main.tex — AOSF Standard Paper Format Template (v1.0)
+% main.tex — AOSF Standard Paper Format Template (v1.2)
 % Build: pdflatex main && bibtex main && pdflatex main && pdflatex main
 % ============================================================================
 \documentclass[10pt,a4paper,twocolumn,twoside]{article}
@@ -7,12 +7,13 @@
 
 % --- AOSF Document Metadata (Edit Here) ---
 \aosftype{AOSF RESEARCH PAPER}
-\aosfseries{AOSF WORKING PAPER SERIES $\cdot$ NO.\ 2026--01}
-\aosfjournal{AOSF Standard Paper Format}
+\aosfseries{AOSF STANDARD SERIES $\cdot$ NO.\ 2026--01}
+\aosfjournal{Atmospheric and Oceanic Science Frontiers (AOSF)}
 \aosfshortauthor{Vance, Chen, Lindqvist \& Takahashi}
 \aosfshorttitle{Spatial Frictions \& Urban Agglomeration Premia}
-\aosffooter{AOSF Standard Format $\cdot$ Open Replication Edition $\cdot$ 2026}
+\aosffooter{AOSF Standard Format $\cdot$ Diamond Open Access $\cdot$ CC BY 4.0}
 \aosfdoi{10.5281/zenodo.0000000}
+\aosfclasslabel{JEL Classification:}
 
 \hypersetup{
   pdftitle={Spatial Frictions, Housing Supply Elasticity, and Urban Agglomeration Premia},
@@ -25,8 +26,8 @@
 % --- Full-Width AOSF Masthead, Left-Spine Title & Abstract ---
 \aosfmasthead
   {Spatial Frictions, Housing Supply Elasticity, and Urban Agglomeration Premia: An AOSF Standard Paper Template}
-  {Elena Vance\textsuperscript{1}\hspace{5pt}{\color{aosfterra}$\cdot$}\hspace{5pt}Marcus Chen\textsuperscript{1,2}\hspace{5pt}{\color{aosfterra}$\cdot$}\hspace{5pt}Sofia Lindqvist\textsuperscript{3}\hspace{5pt}{\color{aosfterra}$\cdot$}\hspace{5pt}Kenji Takahashi\textsuperscript{4}}
-  {First draft: September 2025 \quad$\cdot$\quad Revised: December 2026 \quad$\cdot$\quad AOSF Open Replication Standard}
+  {Elena Vance\textsuperscript{1}\aosforcid{0000-0002-1825-0097}\hspace{5pt}{\color{aosfterra}$\cdot$}\hspace{5pt}Marcus Chen\textsuperscript{1,2}\aosforcid{0000-0001-5109-3700}\hspace{5pt}{\color{aosfterra}$\cdot$}\hspace{5pt}Sofia Lindqvist\textsuperscript{3}\hspace{5pt}{\color{aosfterra}$\cdot$}\hspace{5pt}Kenji Takahashi\textsuperscript{4}}
+  {Received: September 2025 \quad$\cdot$\quad Accepted: December 2026 \quad$\cdot$\quad Published: December 2026}
   {Metropolitan productivity shocks generate sharply heterogeneous welfare gains across cities depending on local land-use constraints and commuting infrastructure. Using a harmonized panel of 184 urban areas combined with a tractable Rosen--Roback spatial equilibrium model, we investigate how housing supply elasticity ($\varepsilon_i$) governs the capitalization of local productivity shocks into residential rents versus real wages. Our theoretical derivations establish a closed-form pass-through elasticity that declines monotonically with $\varepsilon_i$ whenever agglomeration spillovers remain below the congestion stability bound. Empirical estimates from two-way fixed effects and instrumental-variable local projections confirm that a one-standard-deviation positive productivity shock raises cumulative housing rents by 0.89\% after four quarters in supply-constrained cities, compared with 0.34\% in elastic-supply benchmarks. These findings clarify why localized industrial booms disproportionately accrue to incumbent landowners unless accompanied by zoning reform and transit capacity expansion.}
   {R12 $\cdot$ R21 $\cdot$ R31 $\cdot$ J31}
   {Spatial equilibrium $\cdot$ Housing supply elasticity $\cdot$ Local projections $\cdot$ Rent capitalization}
@@ -47,7 +48,7 @@ Over the past three decades, high-productivity metropolitan regions have exhibit
 
 Understanding the exact transmission channel between labor-demand shocks, land-use regulation, and residential rents is essential for evaluating place-based industrial policy and municipal fiscal capacity. Earlier studies relying on cross-sectional regressions often conflate persistent natural amenities with regulatory rigidity, biasing estimates of rent capitalization downward \citep{rosen1979,roback1982}.
 
-This paper demonstrates the official AOSF Standard Paper Format across three core elements: formal theoretical propositions, compact and full-width three-line econometric tables, and coordinated vector figures. All numerical entries and simulated panels in this starter template are illustrative placeholders constructed solely for layout verification.
+This paper demonstrates the official AOSF Standard Paper Format across four core elements: formal theoretical propositions, compact and full-width three-line econometric tables, coordinated vector figures, and standardized open-science declarations (ORCID, competing interests, generative AI disclosure, and CRediT contributions). All numerical entries and simulated panels in this starter template are illustrative placeholders constructed solely for layout verification.
 
 % ============================================================================
 \section{Theoretical Framework}
@@ -199,13 +200,20 @@ To visualize the nonlinear decay implied by Proposition~\ref{prop:cap}, Figure~\
 
 The empirical regularities documented in this starter paper highlight a central tension in contemporary urban economics. Because housing represents the dominant non-tradable expenditure share for urban households, inelastic housing supply converts local productivity gains into steep cost-of-living wedges rather than broad-based real income expansion \citep{glaeser2009,moretti2013}.
 
-From a publishing workflow perspective, encapsulating all visual rules inside \texttt{aosf.sty} ensures uniform AOSF formatting across research papers, working monographs, and replication archives on GitHub and Overleaf.
+From a publishing workflow perspective, encapsulating all visual rules inside \texttt{aosf.sty} ensures uniform AOSF formatting across research papers, working monographs, and replication archives on GitHub, Zenodo, and Overleaf.
 
-\vspace{5pt}
-\noindent{\fontsize{7.8}{9.8}\selectfont\color{aosfslate}
-  \textbf{\sffamily\color{aosfteal}Funding \& Disclosures:}\hspace{0.4em}No external funding was received for this template demonstration. The authors declare no competing interests.\\[2.5pt]
-  \textbf{\sffamily\color{aosfteal}Replication Archive:}\hspace{0.4em}All LaTeX source files, BibTeX entries, and plotting scripts are distributed under the MIT License as part of the AOSF Standard Paper Format repository.
-}
+% ============================================================================
+% STANDARDIZED AOSF DECLARATIONS & OPEN SCIENCE STATEMENTS
+% ============================================================================
+\begin{aosfdeclarations}
+  \aosfdecl{Author Contributions (CRediT)}{E.V.: Conceptualization, Methodology, Writing -- Original Draft. M.C.: Software, Formal Analysis, Visualization. S.L.: Data Curation, Validation. K.T.: Supervision, Writing -- Review \& Editing.}
+  \aosfdecl{Funding}{This template demonstration received no external funding. Replace with grant agency and award numbers if applicable.}
+  \aosfdecl{Competing Interests}{The authors declare no financial or non-financial competing interests.}
+  \aosfdecl{Generative AI Disclosure}{During the preparation of this work, the authors used [Tool Name / None] solely for [language editing / code refactoring / none]. All scientific claims, derivations, and outputs were independently verified by the authors, who take full responsibility for the content.}
+  \aosfdecl{Data \& Code Availability}{All LaTeX source files, BibTeX entries, and plotting scripts are openly archived under the MIT License in the AOSF Standard Paper Format repository (Zenodo DOI: \aosfdoilink).}
+  \aosfdecl{Ethics Approval}{Not applicable. This study uses no human participants, clinical records, or animal subjects.}
+  \aosfdecl{License}{\textcopyright\ 2026 The Authors. Published by \textit{Atmospheric and Oceanic Science Frontiers (AOSF)} under a Creative Commons Attribution 4.0 International License (CC BY 4.0).}
+\end{aosfdeclarations}
 
 % ============================================================================
 % BIBTEX AUTHOR-YEAR REFERENCES

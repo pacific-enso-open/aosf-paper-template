@@ -2,9 +2,11 @@
 Coordinated Matplotlib plotting style for the AOSF Standard Paper Format.
 Matches aosf.sty palette: Deep Teal-Slate (#184E59) + Warm Terracotta (#B8522E).
 """
-import os
-import numpy as np
+from pathlib import Path
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 
 TEAL = "#184E59"
 TERRA = "#B8522E"
@@ -12,7 +14,8 @@ STONE_FILL = "#E8ECEF"
 STONE_EDGE = "#8A99A4"
 
 
-def apply_monograph_style():
+def apply_aosf_style() -> None:
+    """Apply the official AOSF publication typography and color defaults."""
     plt.rcParams.update({
         "font.family": "DejaVu Sans",
         "font.size": 8.4,
@@ -30,9 +33,15 @@ def apply_monograph_style():
     })
 
 
-def generate_demo_figures(out_dir="../figures"):
-    os.makedirs(out_dir, exist_ok=True)
-    apply_monograph_style()
+def generate_demo_figures(out_dir: str | Path | None = None) -> None:
+    """Generate the starter full-width and single-column vector PDF figures."""
+    target_dir = (
+        Path(out_dir)
+        if out_dir is not None
+        else Path(__file__).resolve().parent.parent / "figures"
+    )
+    target_dir.mkdir(parents=True, exist_ok=True)
+    apply_aosf_style()
     rng = np.random.default_rng(108)
 
     # Full-width figure (6.8 in matches two-column \textwidth)
@@ -57,10 +66,19 @@ def generate_demo_figures(out_dir="../figures"):
         whiskerprops=dict(color=STONE_EDGE, linewidth=0.7),
         capprops=dict(color=STONE_EDGE, linewidth=0.7), zorder=1,
     )
-    ax.scatter(high_x, high_y, color=TEAL, s=11, alpha=0.78, zorder=3, label="Constrained cities (realizations)")
+    ax.scatter(
+        high_x, high_y, color=TEAL, s=11, alpha=0.78, zorder=3,
+        label="Constrained cities (realizations)",
+    )
     x_s = np.linspace(1, 16, 120)
-    ax.plot(x_s, np.poly1d(np.polyfit(horizons, mean_treat, 3))(x_s), color=TEAL, lw=1.7, zorder=4, label="Supply-constrained trend (LOWESS)")
-    ax.plot(x_s, np.poly1d(np.polyfit(horizons, mean_ctrl, 3))(x_s), color=TERRA, lw=1.6, zorder=4, label="Elastic-supply benchmark (LOWESS)")
+    ax.plot(
+        x_s, np.poly1d(np.polyfit(horizons, mean_treat, 3))(x_s),
+        color=TEAL, lw=1.7, zorder=4, label="Supply-constrained trend (LOWESS)",
+    )
+    ax.plot(
+        x_s, np.poly1d(np.polyfit(horizons, mean_ctrl, 3))(x_s),
+        color=TERRA, lw=1.6, zorder=4, label="Elastic-supply benchmark (LOWESS)",
+    )
     ax.set_xlabel("Quarters since local productivity shock ($h$)", fontsize=8.8, fontweight="bold")
     ax.set_ylabel("Cumulative rent growth (%)", fontsize=8.8, fontweight="bold")
     ax.set_xticks(horizons)
@@ -68,7 +86,7 @@ def generate_demo_figures(out_dir="../figures"):
     ax.set_ylim(0.5, 5.8)
     ax.legend(frameon=False, fontsize=7.6, loc="upper right")
     plt.tight_layout()
-    fig.savefig(os.path.join(out_dir, "fig_bespoke_wide.pdf"), bbox_inches="tight")
+    fig.savefig(target_dir / "fig_bespoke_wide.pdf", bbox_inches="tight")
     plt.close(fig)
 
     # Single-column figure (3.3 in matches \columnwidth)
@@ -80,13 +98,13 @@ def generate_demo_figures(out_dir="../figures"):
     ax.fill_between(x_l, y_l - 0.06, y_l + 0.06, color=TEAL, alpha=0.13)
     ax.plot(x_l, y_l, color=TEAL, lw=1.6, label="Fitted pass-through")
     ax.scatter(eps, pt, color=TERRA, s=15, alpha=0.88, zorder=3, label="City observations")
-    ax.set_xlabel("Housing supply elasticity ($\\varepsilon_i$)", fontsize=8.4, fontweight="bold")
+    ax.set_xlabel(r"Housing supply elasticity ($\varepsilon_i$)", fontsize=8.4, fontweight="bold")
     ax.set_ylabel("Rent pass-through elasticity", fontsize=8.4, fontweight="bold")
     ax.set_xlim(0.4, 4.1)
     ax.set_ylim(0.15, 0.85)
     ax.legend(frameon=False, fontsize=7.4, loc="upper right")
     plt.tight_layout()
-    fig.savefig(os.path.join(out_dir, "fig_bespoke_col.pdf"), bbox_inches="tight")
+    fig.savefig(target_dir / "fig_bespoke_col.pdf", bbox_inches="tight")
     plt.close(fig)
 
 
